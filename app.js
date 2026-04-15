@@ -58,7 +58,16 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTracks();
   }
 
+  function stopPlayback() {
+    if (!audioPlayer.paused) {
+      audioPlayer.pause();
+    }
+    currentlyPlayingFile = null;
+    playerBar.classList.add('hidden');
+  }
+
   function closeTrackList() {
+    stopPlayback();
     currentGradeKey = null;
     trackListContainer.classList.add('hidden');
     panelsGrid.classList.remove('hidden');
@@ -161,6 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   tabCd1.addEventListener('click', () => {
     if (currentCd !== '1') {
+      stopPlayback();
       currentCd = '1';
       updateTabs();
       renderTracks();
@@ -169,6 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   tabCd2.addEventListener('click', () => {
     if (currentCd !== '2') {
+      stopPlayback();
       currentCd = '2';
       updateTabs();
       renderTracks();
