@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Breakthrough Audio Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-background"></div>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>New Breakthrough</h1>
+      <p>中学英語強化コース CD音源プレーヤー</p>
+    </header>
+
+    <main class="app-main">
+      <!-- 学年選択パネル -->
+      <div id="grade-panels" class="panels-grid"></div>
+
+      <!-- トラックリスト（選択時に表示） -->
+      <div id="track-list-container" class="track-list-container hidden">
+        <div class="track-list-header">
+          <button id="back-button" class="btn-back">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            戻る
+          </button>
+          <h2 id="current-grade-title" class="current-grade-title"></h2>
+        </div>
+        
+        <div class="cd-selector">
+          <button id="tab-cd1" class="tab-btn active" data-cd="1">CD 1</button>
+          <button id="tab-cd2" class="tab-btn" data-cd="2">CD 2</button>
+        </div>
+        
+        <div id="track-list" class="track-list">
+          <!-- トラックがここにJSで挿入される -->
+        </div>
+      </div>
+    </main>
+
+    <!-- 固定オーディオプレーヤー UI -->
+    <div id="player-bar" class="player-bar hidden">
+      <div class="player-info">
+        <span id="now-playing-badge" class="now-playing-badge">Now Playing</span>
+        <span id="now-playing-title" class="now-playing-title">Select a track</span>
+      </div>
+      <div class="player-controls">
+        <audio id="audio-player" controls preload="metadata"></audio>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
